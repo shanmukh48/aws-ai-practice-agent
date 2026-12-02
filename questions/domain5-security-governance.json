@@ -1,0 +1,983 @@
+{
+  "domain": 5,
+  "questions": [
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "For managed services such as Bedrock, AWS is responsible for security of the cloud, including the underlying infrastructure, patching, and physical hosts.",
+      "id": "D5-001",
+      "options": [
+        "AWS, because AWS manages the underlying infrastructure for managed AI services",
+        "The customer, because the customer chose the foundation model",
+        "The foundation model provider, because it owns the model weights",
+        "No one, because managed services need no patching at all"
+      ],
+      "question": "A company is building a chatbot with Amazon Bedrock. The team wants to know who is responsible for patching the servers that host the foundation model. Under the AWS shared responsibility model, who is responsible for this task?",
+      "service": "Security",
+      "topic": "Shared responsibility model for AI",
+      "why_wrong": {
+        "1": "Choosing a model does not make the customer responsible for the host infrastructure.",
+        "2": "The model provider does not manage AWS infrastructure or patch AWS servers.",
+        "3": "Patching is still needed; AWS performs it, it does not disappear."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Least privilege means granting only the specific permission needed, in this case invoking one model, and nothing more.",
+      "id": "D5-002",
+      "options": [
+        "Give the developer an IAM policy that allows only bedrock:InvokeModel for the specific model",
+        "Give the developer the AdministratorAccess managed policy",
+        "Share the AWS account root user credentials with the developer",
+        "Give the developer full access to all AWS services for convenience"
+      ],
+      "question": "A developer needs to test prompts in Amazon Bedrock, but should not be able to change model access settings or delete resources. Which IAM approach follows least privilege?",
+      "service": "IAM",
+      "topic": "IAM least privilege for Bedrock",
+      "why_wrong": {
+        "1": "AdministratorAccess grants far more permissions than testing prompts requires.",
+        "2": "Root credentials should never be shared and give unrestricted access.",
+        "3": "Full access to all services violates least privilege."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "AWS KMS creates and manages the keys used to encrypt data at rest in services such as S3.",
+      "id": "D5-003",
+      "options": [
+        "AWS Key Management Service (AWS KMS)",
+        "Amazon CloudWatch",
+        "AWS CloudTrail",
+        "Amazon GuardDuty"
+      ],
+      "question": "A healthcare startup stores patient notes in Amazon S3 before using them to fine-tune a model. The notes must be encrypted while stored. Which service should the team use to manage the encryption keys?",
+      "service": "KMS",
+      "topic": "Encryption at rest with KMS",
+      "why_wrong": {
+        "1": "CloudWatch monitors metrics and logs; it does not manage encryption keys.",
+        "2": "CloudTrail records API activity; it does not encrypt data.",
+        "3": "GuardDuty detects threats; it does not manage encryption keys."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "TLS encrypts data in transit between the client and AWS, protecting it from interception on the network.",
+      "id": "D5-004",
+      "options": [
+        "TLS encryption for data in transit",
+        "Encryption only after the data reaches storage",
+        "A public S3 bucket with no access controls",
+        "Storing the questions in plain text logs"
+      ],
+      "question": "A mobile app sends user questions to an AI application hosted on AWS. The team wants to protect the questions while they travel over the internet. What should they use?",
+      "service": "KMS",
+      "topic": "Encryption in transit",
+      "why_wrong": {
+        "1": "Encrypting only at rest leaves data exposed while it travels.",
+        "2": "A public bucket exposes data instead of protecting it.",
+        "3": "Plain-text logs expose sensitive questions to anyone who can read the logs."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "A bucket policy can grant read access to one specific IAM role and deny or omit access for everyone else.",
+      "id": "D5-005",
+      "options": [
+        "An S3 bucket policy that allows access only to that specific IAM role",
+        "Making the bucket public so SageMaker can reach it",
+        "Sharing the bucket name in a team chat message",
+        "Disabling all logging on the bucket"
+      ],
+      "question": "A data science team stores training data in Amazon S3. Only the SageMaker execution role should be able to read the bucket, and no one else in the company should have access. Which control best enforces this?",
+      "service": "S3",
+      "topic": "S3 bucket policies for AI data",
+      "why_wrong": {
+        "1": "A public bucket allows anyone on the internet to read the training data.",
+        "2": "Sharing the name does not control who can access the bucket.",
+        "3": "Disabling logging removes visibility and does not restrict access."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Amazon Macie uses machine learning to discover and classify sensitive data, such as PII and financial data, in S3.",
+      "id": "D5-006",
+      "options": [
+        "Amazon Macie",
+        "Amazon SageMaker",
+        "Amazon Bedrock",
+        "AWS Lambda"
+      ],
+      "question": "Before training a model, a company wants to check whether its S3 buckets contain credit card numbers or other personally identifiable information. Which AWS service is designed to discover sensitive data in S3?",
+      "service": "Macie",
+      "topic": "Amazon Macie for sensitive data",
+      "why_wrong": {
+        "1": "SageMaker builds and trains models; it does not scan S3 for sensitive data.",
+        "2": "Bedrock provides foundation models; it does not discover PII in S3.",
+        "3": "Lambda runs code on demand; it is not a sensitive-data discovery service."
+      }
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "A PrivateLink interface endpoint keeps Bedrock traffic inside the AWS network, and an endpoint policy restricts it to only the actions the application needs.",
+      "id": "D5-007",
+      "options": [
+        "Create an interface VPC endpoint for Amazon Bedrock using AWS PrivateLink",
+        "Use a NAT gateway so Bedrock traffic goes through the public internet",
+        "Configure the VPC endpoint policy to allow only the required Bedrock actions",
+        "Publish the Bedrock API endpoint publicly on the internet",
+        "Disable all VPC networking and use only public endpoints"
+      ],
+      "question": "A bank uses Amazon Bedrock from applications inside a VPC. For security, Bedrock traffic must never travel over the public internet. Select TWO actions that together meet this requirement.",
+      "service": "Bedrock",
+      "topic": "VPC endpoints and PrivateLink for Bedrock",
+      "why_wrong": {
+        "1": "A NAT gateway routes traffic through the public internet, which is what the bank wants to avoid.",
+        "3": "Publishing the endpoint publicly exposes it to the internet.",
+        "4": "Disabling VPC networking removes the private path instead of creating one."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "Network isolation prevents a SageMaker training job from making outbound internet connections, keeping the data inside the isolated environment.",
+      "id": "D5-008",
+      "options": [
+        "Enable network isolation for the training job",
+        "Give the training job a public IP address",
+        "Store the training data in a public S3 bucket",
+        "Use the root user credentials for the training job"
+      ],
+      "question": "A company trains a SageMaker model on confidential customer data. The training job must not be able to reach the internet at all. Which SageMaker setting provides this isolation?",
+      "service": "SageMaker",
+      "topic": "SageMaker network isolation",
+      "why_wrong": {
+        "1": "A public IP address enables internet access instead of blocking it.",
+        "2": "A public bucket exposes the data rather than isolating the job.",
+        "3": "Root credentials do not control network access for a training job."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "CloudTrail logs API calls, including who made them, when, and from where, creating an audit trail for services such as Bedrock.",
+      "id": "D5-009",
+      "options": [
+        "AWS CloudTrail",
+        "Amazon Macie",
+        "Amazon Comprehend",
+        "AWS KMS"
+      ],
+      "question": "A security team wants a record of who called the Bedrock InvokeModel API, when it was called, and from which account. Which service provides this API activity history?",
+      "service": "CloudTrail",
+      "topic": "CloudTrail logging for AI",
+      "why_wrong": {
+        "1": "Macie discovers sensitive data; it does not log API calls.",
+        "2": "Comprehend analyses text; it does not record API activity.",
+        "3": "KMS manages encryption keys; it does not log API calls."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "CloudWatch collects metrics and logs from SageMaker endpoints and can trigger alarms when error rates or latency exceed a threshold.",
+      "id": "D5-010",
+      "options": [
+        "Amazon CloudWatch",
+        "AWS IAM",
+        "Amazon Macie",
+        "AWS Artifact"
+      ],
+      "question": "An operations team wants an alert when a SageMaker endpoint returns a high number of errors or responds very slowly. Which service should they use to monitor these metrics and send the alert?",
+      "service": "CloudWatch",
+      "topic": "CloudWatch monitoring for AI workloads",
+      "why_wrong": {
+        "1": "IAM controls permissions; it does not monitor performance or send alerts.",
+        "2": "Macie discovers sensitive data; it does not monitor endpoint errors.",
+        "3": "Artifact provides compliance reports; it does not monitor live metrics."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "GuardDuty is a managed threat-detection service that analyses CloudTrail, VPC flow logs, and other sources for malicious or unauthorised activity.",
+      "id": "D5-011",
+      "options": [
+        "Amazon GuardDuty",
+        "Amazon Bedrock",
+        "Amazon SageMaker Studio",
+        "AWS CloudFormation"
+      ],
+      "question": "A company's AI workloads run on EC2 instances and in S3. The security team wants a managed service that continuously looks for malicious activity, such as unusual API calls or compromised instances. Which service should they enable?",
+      "service": "GuardDuty",
+      "topic": "Amazon GuardDuty threat detection",
+      "why_wrong": {
+        "1": "Bedrock provides foundation models; it does not detect threats.",
+        "2": "SageMaker Studio is a development environment, not a threat detector.",
+        "3": "CloudFormation provisions infrastructure; it does not monitor for threats."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "GDPR requires personal data to be processed lawfully, for a stated purpose, and with appropriate security, including respecting deletion requests.",
+      "id": "D5-012",
+      "options": [
+        "Process personal data only for a lawful purpose and protect it appropriately",
+        "Store personal data forever with no controls",
+        "Share personal data freely with any third party",
+        "Ignore customer requests to delete their personal data"
+      ],
+      "question": "A company in the European Union builds an AI assistant that processes customer names and email addresses. Under GDPR, what is a key requirement the company must respect?",
+      "service": "Compliance",
+      "topic": "GDPR and data privacy",
+      "why_wrong": {
+        "1": "GDPR limits retention; data should not be kept forever without a purpose.",
+        "2": "Sharing personal data freely violates GDPR purpose and consent rules.",
+        "3": "GDPR gives people the right to request erasure of their personal data."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "HIPAA requires a business associate agreement with services that handle PHI, plus safeguards such as encryption and access controls.",
+      "id": "D5-013",
+      "options": [
+        "The service is covered by a HIPAA business associate agreement and appropriate safeguards are in place",
+        "The service is used without any agreement because it is in the cloud",
+        "Patient records are posted to a public forum for the model to read",
+        "All access controls are removed so doctors can work faster"
+      ],
+      "question": "A hospital wants to use a cloud AI service to summarise patient records. The service will handle protected health information (PHI). What must the hospital ensure before using the service for PHI?",
+      "service": "Compliance",
+      "topic": "HIPAA for AI in healthcare",
+      "why_wrong": {
+        "1": "Using a service for PHI without the required agreement and safeguards violates HIPAA.",
+        "2": "Posting patient records publicly is a serious privacy breach.",
+        "3": "Removing access controls exposes PHI to unauthorised users."
+      }
+    },
+    {
+      "correct": [
+        0,
+        1
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "PCI DSS is the standard for payment card data, and SOC 2 provides independent assurance over security controls; both are recognised evidence of compliance.",
+      "id": "D5-014",
+      "options": [
+        "PCI DSS, which covers the secure handling of payment card data",
+        "SOC 2, which reports on security controls at a service organisation",
+        "A marketing brochure with no independent audit",
+        "An informal promise from a salesperson with no evidence",
+        "A social media post about the company's security"
+      ],
+      "question": "A retail company is choosing an AI platform to process payment card data and wants evidence that the provider meets recognised security standards. Select TWO compliance frameworks or reports that are relevant to this decision.",
+      "service": "Compliance",
+      "topic": "Compliance frameworks SOC ISO PCI DSS",
+      "why_wrong": {
+        "2": "A marketing brochure is not independent audit evidence.",
+        "3": "An informal promise is not verifiable compliance evidence.",
+        "4": "A social media post is not a compliance report or certification."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Versioning each model lets the team trace exactly which model produced a given output and roll back if a new version performs badly.",
+      "id": "D5-015",
+      "options": [
+        "Keep a versioned record of each model, including its training data and configuration",
+        "Overwrite the old model every time with no record of the change",
+        "Delete the previous model as soon as a new one is created",
+        "Use a single shared name with no version number for all models"
+      ],
+      "question": "A financial company updates its fraud-detection model every month. Auditors need to know exactly which model version made a decision in March. What governance practice makes this possible?",
+      "service": "SageMaker",
+      "topic": "Model versioning and governance",
+      "why_wrong": {
+        "1": "Overwriting without a record makes it impossible to trace past decisions.",
+        "2": "Deleting the old model removes the evidence auditors need.",
+        "3": "A single shared name gives no way to tell versions apart."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "AWS states that customer prompts and outputs in Bedrock are not used to train foundation models.",
+      "id": "D5-016",
+      "options": [
+        "AWS does not use customer prompts or outputs to train foundation models",
+        "AWS uses every customer prompt to retrain the foundation model",
+        "AWS publishes customer prompts for other customers to use",
+        "AWS stores customer prompts forever and sells them to advertisers"
+      ],
+      "question": "A company is worried that its confidential prompts sent to Amazon Bedrock might be used to improve the foundation model for other customers. What is AWS's data handling practice for Bedrock?",
+      "service": "Bedrock",
+      "topic": "Bedrock data handling",
+      "why_wrong": {
+        "1": "Bedrock does not retrain foundation models on customer prompts.",
+        "2": "AWS does not publish customer prompts to other customers.",
+        "3": "AWS does not sell customer prompts to advertisers."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "A defined retention period plus secure deletion ensures personal data is kept only as long as needed and then removed from storage and backups where required.",
+      "id": "D5-017",
+      "options": [
+        "Define a retention period, then securely delete the data when it expires",
+        "Keep all customer data forever in case it is useful later",
+        "Delete the data from one copy but leave it in all backups and logs",
+        "Ask each employee to remember to delete data when they think of it"
+      ],
+      "question": "A company collects customer voice recordings to train an AI assistant. Privacy rules require the recordings to be kept for only one year. How should the company handle retention and deletion?",
+      "service": "Security",
+      "topic": "Data retention and deletion for AI",
+      "why_wrong": {
+        "1": "Keeping data forever violates retention limits.",
+        "2": "Leaving copies in backups and logs means the data is not really deleted.",
+        "3": "Relying on memory is not a reliable or auditable process."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "Filtering and redaction remove sensitive details from prompts and outputs before they are stored or shown, reducing the risk of exposure.",
+      "id": "D5-018",
+      "options": [
+        "Remove or mask sensitive details in prompts and outputs before storing or displaying them",
+        "Paste full credit card numbers into prompts for better answers",
+        "Save all prompts and outputs in plain text with no access controls",
+        "Share model outputs containing customer data in a public chat"
+      ],
+      "question": "A customer support chatbot sometimes receives credit card numbers in user messages. The team wants to protect this sensitive data in prompts and model outputs. What is the best first step?",
+      "service": "Bedrock",
+      "topic": "Securing prompts and outputs",
+      "why_wrong": {
+        "1": "Including full card numbers in prompts exposes them unnecessarily.",
+        "2": "Plain-text storage with no controls makes sensitive data easy to access.",
+        "3": "Sharing outputs with customer data publicly is a privacy breach."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Granting endpoint access only to the application role that needs it, and no one else, is least privilege for model endpoints.",
+      "id": "D5-019",
+      "options": [
+        "Allow only the application IAM role that needs the endpoint to invoke it",
+        "Allow every employee in the company to invoke the endpoint",
+        "Make the endpoint publicly accessible on the internet",
+        "Share the endpoint credentials in a public document"
+      ],
+      "question": "A company exposes a SageMaker model through an endpoint used by one internal application. Only that application should be able to call the endpoint. Which approach follows least privilege?",
+      "service": "SageMaker",
+      "topic": "Least-privilege access to model endpoints",
+      "why_wrong": {
+        "1": "Allowing every employee gives access to people who do not need it.",
+        "2": "A public endpoint can be called by anyone on the internet.",
+        "3": "Sharing credentials publicly gives access to anyone who finds them."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "A runbook defines who does what during an incident, so the team can contain the problem quickly and learn from it afterwards.",
+      "id": "D5-020",
+      "options": [
+        "Follow a documented incident response plan with defined roles and steps",
+        "Ignore the problem and hope it stops on its own",
+        "Delete all logs so no one can see what happened",
+        "Wait for customers to report the problem before acting"
+      ],
+      "question": "An AI system starts returning incorrect and potentially harmful advice to users. The company needs to respond quickly and in an organised way. What should it have prepared in advance?",
+      "service": "Security",
+      "topic": "Incident response for AI systems",
+      "why_wrong": {
+        "1": "Ignoring the problem lets it affect more users.",
+        "2": "Deleting logs destroys evidence needed to understand the incident.",
+        "3": "Waiting for customer reports delays containment."
+      }
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "IAM roles provide temporary credentials and are designed for applications and services, while IAM users with long-term keys are harder to rotate and secure.",
+      "id": "D5-021",
+      "options": [
+        "Use an IAM role so the application receives temporary credentials",
+        "Create a shared IAM user and embed its long-term access keys in the code",
+        "Store the access keys in the source code repository",
+        "Use an IAM role with a policy that allows only the needed SageMaker and S3 actions",
+        "Give the application the root user access keys"
+      ],
+      "question": "A team is deploying an application on EC2 that needs to call Amazon SageMaker. The application must not use long-term credentials stored in code. Select TWO secure approaches for giving the application access.",
+      "service": "IAM",
+      "topic": "IAM roles vs users and temporary credentials",
+      "why_wrong": {
+        "1": "A shared IAM user with embedded long-term keys is hard to rotate and easy to leak.",
+        "2": "Storing keys in source code exposes them to anyone with repository access.",
+        "4": "Root keys give unrestricted access and must never be used by an application."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Temporary credentials from STS expire after a short time, so a leaked credential is useful only briefly.",
+      "id": "D5-022",
+      "options": [
+        "Temporary security credentials that expire after a set time",
+        "A permanent access key that never expires",
+        "The root user password shared with the whole team",
+        "A password written on a sticky note"
+      ],
+      "question": "A contractor needs access to an AI project in AWS for two days only. Which type of credential is the safest choice for this short-term access?",
+      "service": "IAM",
+      "topic": "Temporary credentials",
+      "why_wrong": {
+        "1": "A permanent key remains valid after the contractor leaves.",
+        "2": "Sharing the root password gives unrestricted, permanent access.",
+        "3": "A written password can be copied and never expires."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "Encrypting training data and model artifacts with KMS protects them at rest, and using a customer managed key gives the customer control over the key.",
+      "id": "D5-023",
+      "options": [
+        "Encrypt the training data and model artifacts in S3 with a KMS customer managed key",
+        "Store the training data and model files in a public bucket with no encryption",
+        "Email the model artifacts to the team in plain text",
+        "Disable encryption to make training run slightly faster"
+      ],
+      "question": "A company trains a model on sensitive internal documents. The training data in S3 and the resulting model artifacts must be encrypted, and the company wants to control the encryption key. Which approach meets both needs?",
+      "service": "KMS",
+      "topic": "Encryption of training data and model artifacts",
+      "why_wrong": {
+        "1": "A public bucket with no encryption exposes sensitive data.",
+        "2": "Emailing artifacts in plain text exposes them in transit and in inboxes.",
+        "3": "Disabling encryption removes the required protection."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Classifying data by sensitivity lets the team apply stronger controls, such as encryption and restricted access, to the most sensitive data.",
+      "id": "D5-024",
+      "options": [
+        "Classify the data by sensitivity, then apply controls such as encryption and restricted access",
+        "Treat all data as public and apply no controls",
+        "Store sensitive and public data together with no labels",
+        "Let every employee decide for themselves how to protect the data"
+      ],
+      "question": "Before building a training dataset, a company finds a mix of public product descriptions and confidential customer records. What is the best first step to protect the data appropriately?",
+      "service": "Security",
+      "topic": "Data classification for AI",
+      "why_wrong": {
+        "1": "Treating all data as public exposes confidential records.",
+        "2": "Mixing data without labels makes it impossible to apply the right controls.",
+        "3": "Individual decisions lead to inconsistent protection."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "Data residency rules may require personal data to stay in a specific country or region, so the team must choose a Region in that country and keep processing there.",
+      "id": "D5-025",
+      "options": [
+        "Process and store the data in an AWS Region located in that country",
+        "Process the data in any Region worldwide and copy it everywhere",
+        "Store the data in a public bucket so it can be accessed from anywhere",
+        "Ignore residency rules because the data is in the cloud"
+      ],
+      "question": "A company in Germany must keep its customers' personal data inside Germany because of data residency rules. It wants to build an AI solution on AWS. What must it do to meet the residency requirement?",
+      "service": "Compliance",
+      "topic": "Data residency and privacy regulations",
+      "why_wrong": {
+        "1": "Processing data worldwide violates the requirement to keep it in Germany.",
+        "2": "A public bucket does not satisfy residency and exposes the data.",
+        "3": "Residency rules still apply when data is stored in the cloud."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "An audit trail records model changes, approvals, and data used, so auditors can reconstruct how a model was built and approved.",
+      "id": "D5-026",
+      "options": [
+        "Record model changes, training data, and approvals in an audit trail",
+        "Deploy new models with no record of who approved them",
+        "Delete all model documentation after deployment",
+        "Let developers deploy models directly with no review step"
+      ],
+      "question": "A regulated bank must be able to show regulators how each version of its credit-scoring model was trained and who approved it for use. What governance control provides this evidence?",
+      "service": "Security",
+      "topic": "Audit trails for AI models",
+      "why_wrong": {
+        "1": "Deploying with no approval record leaves no evidence for regulators.",
+        "2": "Deleting documentation removes the evidence after deployment.",
+        "3": "Deploying with no review removes the approval control entirely."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "An approval workflow ensures a human reviews and approves a model before it reaches production, reducing the risk of a faulty model going live.",
+      "id": "D5-027",
+      "options": [
+        "Require a human review and approval before the model is promoted to production",
+        "Automatically deploy every model as soon as training finishes",
+        "Allow any developer to deploy a model with no review",
+        "Deploy the model first and review it only if customers complain"
+      ],
+      "question": "A company wants to prevent an untested AI model from reaching customers. Which approval workflow best protects production?",
+      "service": "Security",
+      "topic": "Approval workflows for AI models",
+      "why_wrong": {
+        "1": "Automatic deployment can release an untested model to customers.",
+        "2": "Deployment with no review gives no chance to catch problems.",
+        "3": "Reviewing only after complaints means customers are already affected."
+      }
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "CloudTrail records API activity for auditing, and CloudWatch alarms on unusual metrics can alert the team to a possible security event in near real time.",
+      "id": "D5-028",
+      "options": [
+        "AWS CloudTrail, to record API calls for auditing",
+        "Amazon Macie, to monitor the cost of the model",
+        "Amazon CloudWatch, to alert on unusual metrics and errors",
+        "Amazon Comprehend, to translate the logs into another language",
+        "AWS Artifact, to send the alert in real time"
+      ],
+      "question": "A security team wants to detect and investigate suspicious activity in its Bedrock and SageMaker workloads. Select TWO services that together provide logging for investigation and alerting on unusual activity.",
+      "service": "CloudTrail",
+      "topic": "Logging and monitoring for AI workloads",
+      "why_wrong": {
+        "1": "Macie discovers sensitive data; it does not monitor model cost or alert on activity.",
+        "3": "Comprehend analyses text; it does not translate logs or monitor activity.",
+        "4": "Artifact provides compliance reports; it does not send real-time alerts."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "A SageMaker VPC endpoint using PrivateLink keeps traffic between the VPC and SageMaker private, instead of routing it over the public internet.",
+      "id": "D5-029",
+      "options": [
+        "Use a VPC endpoint for SageMaker so traffic stays within the AWS private network",
+        "Send SageMaker traffic over the public internet with no endpoint",
+        "Open the VPC security groups to all inbound traffic from the internet",
+        "Disable VPC mode and give SageMaker notebooks public IP addresses"
+      ],
+      "question": "A company runs SageMaker notebooks inside a VPC and wants API traffic to SageMaker to stay off the public internet. Which networking approach achieves this?",
+      "service": "SageMaker",
+      "topic": "VPC endpoints and PrivateLink for SageMaker",
+      "why_wrong": {
+        "1": "Public internet traffic is exactly what the company wants to avoid.",
+        "2": "Opening security groups to the internet increases exposure.",
+        "3": "Public IP addresses expose the notebooks to the internet."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "GuardDuty detects unusual access patterns, while Macie finds sensitive data; together they help the team find both the exposure and the suspicious activity.",
+      "id": "D5-030",
+      "options": [
+        "Enable Amazon GuardDuty to detect the unusual access and Amazon Macie to locate the sensitive data",
+        "Disable all security services to reduce cost",
+        "Delete the S3 bucket without investigating",
+        "Ignore the alert because it is probably a false positive"
+      ],
+      "question": "A security team receives an alert about unusual access to an S3 bucket that holds training data, and it is not sure whether the bucket contains sensitive personal data. Which combination of services helps the team investigate?",
+      "service": "GuardDuty",
+      "topic": "GuardDuty and Macie investigation",
+      "why_wrong": {
+        "1": "Disabling security services removes the ability to investigate.",
+        "2": "Deleting the bucket destroys evidence and the training data.",
+        "3": "Ignoring an alert can allow a real incident to continue."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Server-side encryption with S3-managed or KMS keys encrypts objects at rest in S3 automatically.",
+      "id": "D5-031",
+      "options": [
+        "Enable server-side encryption on the S3 bucket",
+        "Make the bucket public and rely on obscurity",
+        "Store the data with no encryption to save time",
+        "Share the bucket credentials in an email"
+      ],
+      "question": "A team stores a dataset for model training in Amazon S3 and wants the files encrypted while stored. What is the simplest way to encrypt the data at rest in S3?",
+      "service": "S3",
+      "topic": "Encryption at rest in S3",
+      "why_wrong": {
+        "1": "A public bucket exposes data; obscurity is not security.",
+        "2": "No encryption leaves the data unprotected at rest.",
+        "3": "Sharing credentials in email exposes the bucket to anyone who reads it."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "Under shared responsibility, AWS secures the SageMaker infrastructure, while the customer secures its own data, IAM policies, and application code.",
+      "id": "D5-032",
+      "options": [
+        "AWS manages the SageMaker infrastructure; the customer manages its data, IAM policies, and code",
+        "The customer manages the physical data centre and AWS manages the customer's data",
+        "AWS manages everything, including the customer's IAM policies",
+        "The customer manages nothing because SageMaker is fully managed"
+      ],
+      "question": "A company uses Amazon SageMaker, a managed service, to train models. The team is unsure what it still owns under the shared responsibility model. Which statement is correct?",
+      "service": "Security",
+      "topic": "Shared responsibility for SageMaker",
+      "why_wrong": {
+        "1": "AWS manages the physical data centre, not the customer's data.",
+        "2": "The customer still owns IAM policies and data, even on a managed service.",
+        "3": "Fully managed does not mean the customer has no responsibilities."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "A customer managed KMS key gives the customer control over key rotation, access, and deletion, which is stronger than relying on the default AWS managed key.",
+      "id": "D5-033",
+      "options": [
+        "Use a customer managed KMS key with automatic rotation enabled",
+        "Use no encryption key at all",
+        "Share the encryption key in a public chat",
+        "Use the same key for every system with no access controls"
+      ],
+      "question": "A company needs strong control over the encryption keys for its AI training data, including the ability to rotate keys and restrict who can use them. Which KMS approach gives the most control?",
+      "service": "KMS",
+      "topic": "KMS customer managed keys",
+      "why_wrong": {
+        "1": "No encryption key means no encryption at rest.",
+        "2": "Sharing a key publicly gives anyone the ability to decrypt the data.",
+        "3": "One shared key with no controls violates least privilege and key separation."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "GDPR gives individuals the right to access their data, so the company must be able to find and provide the personal data it holds about them.",
+      "id": "D5-034",
+      "options": [
+        "Be able to locate and provide the personal data held about that person",
+        "Delete all company records, including unrelated business data",
+        "Refuse all requests without any process",
+        "Share the person's data with other customers as well"
+      ],
+      "question": "Under GDPR, a customer asks a company to show them all the personal data the company's AI system holds about them. What must the company be able to do?",
+      "service": "Compliance",
+      "topic": "GDPR data subject rights",
+      "why_wrong": {
+        "1": "Deleting unrelated business data is not what the access right requires.",
+        "2": "Refusing all requests violates the right of access.",
+        "3": "Sharing the person's data with others is a further privacy breach."
+      }
+    },
+    {
+      "correct": [
+        0,
+        3
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "ISO 27001 certifies an information security management system, and SOC 2 reports on controls over security and availability; both are recognised independent assurance.",
+      "id": "D5-035",
+      "options": [
+        "ISO 27001, which certifies an information security management system",
+        "A self-written statement with no audit",
+        "A product advertisement with no evidence",
+        "SOC 2, which reports on security controls at a service organisation",
+        "An employee's personal opinion about security"
+      ],
+      "question": "A company in a regulated industry is evaluating a cloud AI provider and wants independent evidence of its security management and controls. Select TWO recognised sources of such evidence.",
+      "service": "Compliance",
+      "topic": "Compliance frameworks ISO and SOC",
+      "why_wrong": {
+        "1": "A self-written statement without an audit is not independent evidence.",
+        "2": "An advertisement is not audit evidence.",
+        "4": "A personal opinion is not independent assurance."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "Containing the incident first limits the damage, then the team can investigate, fix the cause, and restore normal service.",
+      "id": "D5-036",
+      "options": [
+        "Contain the problem first, then investigate and fix the cause",
+        "Continue serving the faulty model while investigating for weeks",
+        "Delete all evidence before the investigation starts",
+        "Blame the customer and take no action"
+      ],
+      "question": "An AI model starts leaking customer data in its outputs. What is the first priority in the incident response?",
+      "service": "Security",
+      "topic": "Incident response for AI systems",
+      "why_wrong": {
+        "1": "Continuing to serve a leaking model exposes more data.",
+        "2": "Deleting evidence prevents the team from finding the cause.",
+        "3": "Blaming the customer does not stop the leak."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "Validating prompts and filtering outputs helps prevent prompt injection and stops sensitive or harmful content from reaching users.",
+      "id": "D5-037",
+      "options": [
+        "Validate user inputs and filter model outputs for sensitive or harmful content",
+        "Accept any user input with no checks and display all outputs as-is",
+        "Let users paste system instructions into the chat",
+        "Disable all logging so injection attempts are not recorded"
+      ],
+      "question": "A public chatbot is at risk of prompt injection, where a user tries to trick the model into revealing system instructions. What control best reduces this risk?",
+      "service": "Bedrock",
+      "topic": "Securing prompts against injection",
+      "why_wrong": {
+        "1": "No checks allow injection attempts to succeed.",
+        "2": "Letting users paste system instructions makes injection easier.",
+        "3": "Disabling logging removes the ability to detect injection attempts."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "hard",
+      "domain": 5,
+      "explanation": "Running training jobs in VPC mode with no internet access and with data in a private VPC keeps training data and code isolated from the internet.",
+      "id": "D5-038",
+      "options": [
+        "Run the training job in VPC mode with internet access disabled",
+        "Run the training job with a public IP address and open internet access",
+        "Download the training data to a public laptop",
+        "Share the training job credentials publicly"
+      ],
+      "question": "A defence contractor trains a model on classified data in SageMaker. The training job must run in a private network with no path to the internet. Which configuration meets this requirement?",
+      "service": "SageMaker",
+      "topic": "SageMaker VPC mode network isolation",
+      "why_wrong": {
+        "1": "A public IP and open internet access remove the isolation.",
+        "2": "A public laptop is not a private, controlled training environment.",
+        "3": "Sharing credentials publicly exposes the job to anyone."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "CloudTrail provides the who, what, and when of API calls, while CloudWatch provides metrics and alarms; together they give both audit and live monitoring.",
+      "id": "D5-039",
+      "options": [
+        "AWS CloudTrail for API auditing and Amazon CloudWatch for metrics and alarms",
+        "Only a spreadsheet updated once a month",
+        "Only word of mouth from the development team",
+        "No logging at all, to save storage costs"
+      ],
+      "question": "A company must audit who used its AI services and also be alerted quickly if an endpoint fails. Which combination provides both auditing and live monitoring?",
+      "service": "CloudTrail",
+      "topic": "CloudTrail and CloudWatch for AI",
+      "why_wrong": {
+        "1": "A monthly spreadsheet is not timely or complete for auditing.",
+        "2": "Word of mouth is not a reliable audit trail.",
+        "3": "No logging means no audit trail and no alerts."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "easy",
+      "domain": 5,
+      "explanation": "When data is no longer needed, deleting it from Bedrock storage, S3, and logs, and confirming the deletion, satisfies the deletion request.",
+      "id": "D5-040",
+      "options": [
+        "Delete the data from storage, backups where required, and logs, and confirm the deletion",
+        "Keep the data but rename the file",
+        "Move the data to another bucket and forget about it",
+        "Delete only the file name from a list, leaving the data in place"
+      ],
+      "question": "A customer asks a company to delete their personal data from its AI system. What should the company do to properly fulfil the request?",
+      "service": "Bedrock",
+      "topic": "Data deletion for AI",
+      "why_wrong": {
+        "1": "Renaming a file does not delete the personal data.",
+        "2": "Moving data elsewhere does not delete it.",
+        "3": "Removing only the file name leaves the data accessible."
+      }
+    },
+    {
+      "correct": [
+        0
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "A condition on the source IP or VPC restricts the policy so the permission only works from the company's trusted network.",
+      "id": "D5-041",
+      "options": [
+        "Add a condition to the IAM policy that allows the action only from the company's VPC or IP range",
+        "Remove all conditions from the IAM policy",
+        "Allow the action from any IP address in the world",
+        "Share the IAM credentials with external partners"
+      ],
+      "question": "A team wants an IAM policy for Bedrock to work only when requests come from inside the company's own network. Which IAM feature enforces this restriction?",
+      "service": "IAM",
+      "topic": "IAM policy conditions for AI",
+      "why_wrong": {
+        "1": "Removing conditions makes the policy work from anywhere.",
+        "2": "Allowing any IP address removes the network restriction.",
+        "3": "Sharing credentials gives external partners access regardless of network."
+      }
+    },
+    {
+      "correct": [
+        0,
+        2
+      ],
+      "difficulty": "medium",
+      "domain": 5,
+      "explanation": "Versioning and an audit trail show which model and data were used, and an approval step ensures a human reviews the model before production.",
+      "id": "D5-042",
+      "options": [
+        "Versioning of models, training data, and configuration",
+        "Deploying models with no records at all",
+        "An audit trail of who changed and approved each model",
+        "Automatic deployment of every trained model with no review",
+        "Deleting all model documentation after each release"
+      ],
+      "question": "A regulated company needs strong governance over its AI models so auditors can trace decisions and confirm each model was approved before use. Select TWO governance practices that together meet this need.",
+      "service": "Security",
+      "topic": "Governance of AI models",
+      "why_wrong": {
+        "1": "Deploying with no records leaves no trace for auditors.",
+        "3": "Automatic deployment with no review removes the approval control.",
+        "4": "Deleting documentation removes the evidence auditors need."
+      }
+    }
+  ]
+}
